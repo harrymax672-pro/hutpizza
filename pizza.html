@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PizzaHut | Fresh Pizza Delivered</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    :root {
+      --red: #d71920;
+      --dark-red: #a90008;
+      --yellow: #ffc72c;
+      --dark: #171717;
+      --cream: #fff8ed;
+      --green: #25d366;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #fff;
+      box-shadow: 0 2px 15px rgba(0,0,0,.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 6%;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .logo span {
+      color: var(--yellow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .cart-btn {
+      background: var(--red);
+      color: white;
+      border: 0;
+      border-radius: 25px;
+      padding: 11px 18px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      padding: 60px 7%;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.28)),
+        url("https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 75px);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero p {
+      font-size: 20px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      color: #eee;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: #111;
+      padding: 15px 27px;
+      border-radius: 30px;
+      font-weight: 900;
+      border: none;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    /* SECTION */
+    section {
+      padding: 75px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #777;
+    }
+
+    /* OFFERS */
+    .offers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .offer {
+      padding: 30px;
+      border-radius: 20px;
+      color: white;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .offer:nth-child(1) {
+      background: linear-gradient(135deg,#d71920,#850008);
+    }
+
+    .offer:nth-child(2) {
+      background: linear-gradient(135deg,#e7a900,#ff6b00);
+    }
+
+    .offer:nth-child(3) {
+      background: linear-gradient(135deg,#222,#555);
+    }
+
+    .offer h3 {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    /* MENU */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .pizza-card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 25px rgba(0,0,0,.08);
+      transition: .25s;
+    }
+
+    .pizza-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.15);
+    }
+
+    .pizza-image {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .pizza-info {
+      padding: 20px;
+    }
+
+    .pizza-info h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .pizza-info p {
+      color: #777;
+      line-height: 1.5;
+      min-height: 45px;
+    }
+
+    .price-row {
+      margin-top: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-size: 23px;
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .add-btn {
+      border: 0;
+      background: var(--red);
+      color: white;
+      border-radius: 22px;
+      padding: 10px 17px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .add-btn:hover {
+      background: var(--dark-red);
+    }
+
+    /* WHY US */
+    .features {
+      background: #fff;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .feature {
+      padding: 20px;
+    }
+
+    .feature-icon {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: #777;
+      line-height: 1.5;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--red);
+      color: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      font-size: 42px;
+      margin-bottom: 18px;
+    }
+
+    .contact p {
+      line-height: 1.8;
+      color: #ffecec;
+    }
+
+    .contact-box {
+      background: white;
+      color: #222;
+      padding: 30px;
+      border-radius: 20px;
+    }
+
+    .contact-item {
+      margin-bottom: 18px;
+      font-size: 17px;
+    }
+
+    .whatsapp {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 28px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    .developer {
+      margin-top: 10px;
+      color: #e21b23;
+      font-weight: bold;
+    }
+
+    /* CART */
+    .cart-panel {
+      position: fixed;
+      right: -420px;
+      top: 0;
+      width: 390px;
+      max-width: 95%;
+      height: 100vh;
+      background: white;
+      z-index: 2000;
+      box-shadow: -5px 0 25px rgba(0,0,0,.2);
+      transition: .3s;
+      padding: 25px;
+      overflow-y: auto;
+    }
+
+    .cart-panel.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .close-cart {
+      border: 0;
+      background: #eee;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item img {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h4 {
+      margin-bottom: 5px;
+    }
+
+    .remove-btn {
+      color: var(--red);
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .cart-total {
+      font-size: 22px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      margin: 25px 0;
+    }
+
+    .checkout {
+      width: 100%;
+      border: 0;
+      background: var(--red);
+      color: white;
+      padding: 15px;
+      border-radius: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* FLOATING WHATSAPP */
+    .floating-whatsapp {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      background: var(--green);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      z-index: 1500;
+      box-shadow: 0 5px 20px rgba(0,0,0,.25);
+    }
+
+    /* MOBILE */
+    @media(max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .offers,
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 600px) {
+      nav {
+        padding: 13px 5%;
+      }
+
+      .logo {
+        font-size: 22px;
+      }
+
+      .hero {
+        min-height: 520px;
+        padding: 50px 6%;
+      }
+
+      section {
+        padding: 55px 5%;
+      }
+
+      .offers,
+      .menu-grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+
+      .contact h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#" class="logo">Pizza<span>Hut</span></a>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#offers">Offers</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <h1>Hot. Fresh.<br><span>Absolutely Delicious.</span></h1>
+
+      <p>
+        Freshly baked pizzas, loaded with premium toppings and
+        delivered hot to your doorstep.
+      </p>
+
+      <a href="#menu" class="primary-btn">🍕 Order Now</a>
+    </div>
+  </header>
+
+  <!-- OFFERS -->
+  <section id="offers">
+    <div class="section-title">
+      <h2>🔥 Today's Best Offers</h2>
+      <p>Big flavours. Better prices.</p>
+    </div>
+
+    <div class="offers">
+      <div class="offer">
+        <h3>Buy 1 Get 1</h3>
+        <p>Selected medium pizzas</p>
+      </div>
+
+      <div class="offer">
+        <h3>₹99 Combo</h3>
+        <p>Garlic bread + cold drink</p>
+      </div>
+
+      <div class="offer">
+        <h3>Free Delivery</h3>
+        <p>On orders above ₹499</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="section-title">
+      <h2>🍕 Our Popular Pizzas</h2>
+      <p>Made fresh when you order.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="pizza-card">
+        <img class="pizza-image"
+          src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85"
+          alt="Margherita Pizza">
+
+        <div class="pizza-info">
+          <h3>Margherita Classic</h3>
+          <p>Fresh mozzarella, tomato sauce and Italian herbs.</p>
+
+          <div class="price-row">
+            <span class="price">₹249</span>
+            <button class="add-btn"
+              onclick="addToCart('Margherita Classic',249,this.parentElement.parentElement.parentElement.querySelector('img').src)">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <img class="pizza-image"
+          src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85"
+          alt="Pepperoni Pizza">
+
+        <div class="pizza-info">
+          <h3>Spicy Pepperoni</h3>
+          <p>Loaded pepperoni, mozzarella and signature tomato sauce.</p>
+
+          <div class="price-row">
+            <span class="price">₹399</span>
+            <button class="add-btn"
+              onclick="addToCart('Spicy Pepperoni',399,this.parentElement.parentElement.parentElement.querySelector('img').src)">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <img class="pizza-image"
+          src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85"
+          alt="Vegetable Pizza">
+
+        <div class="pizza-info">
+          <h3>Farmhouse Veggie</h3>
+          <p>Capsicum, onion, tomato, mushrooms and extra cheese.</p>
+
+          <div class="price-row">
+            <span class="price">₹349</span>
+            <button class="add-btn"
+              onclick="addToCart('Farmhouse Veggie',349,this.parentElement.parentElement.parentElement.querySelector('img').src)">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <img class="pizza-image"
+          src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=900&q=85"
+          alt="Cheese Pizza">
+
+        <div class="pizza-info">
+          <h3>Four Cheese</h3>
+          <p>A rich blend of four creamy cheeses on a crispy base.</p>
+
+          <div class="price-row">
+            <span class="price">₹449</span>
+            <button class="add-btn"
+              onclick="addToCart('Four Cheese',449,this.parentElement.parentElement.parentElement.querySelector('img').src)">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <img class="pizza-image"
+          src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85"
+          alt="Chicken Pizza">
+
+        <div class="pizza-info">
+          <h3>Chicken Tandoori</h3>
+          <p>Indian-style tandoori chicken, onion, capsicum and cheese.</p>
+
+          <div class="price-row">
+            <span class="price">₹499</span>
+            <button class="add-btn"
+              onclick="addToCart('Chicken Tandoori',499,this.parentElement.parentElement.parentElement.querySelector('img').src)">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <img class="pizza-image"
+          src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85"
+          alt="Premium Pizza">
+
+        <div class="pizza-info">
+          <h3>Ultimate Supreme</h3>
+          <p>Premium toppings, vegetables, cheese and our secret sauce.</p>
+
+          <div class="price-row">
+            <span class="price">₹599</span>
+            <button class="add-btn"
+              onclick="addToCart('Ultimate Supreme',599,this.parentElement.parentElement.parentElement.querySelector('img').src)">
+              + Add
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="features" id="about">
+    <div class="section-title">
+      <h2>Why Choose Us?</h2>
+      <p>Quality you can taste in every bite.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+        <div class="feature-icon">🍕</div>
+        <h3>Freshly Baked</h3>
+        <p>Every pizza is prepared fresh after you order.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🧀</div>
+        <h3>Premium Cheese</h3>
+        <p>We use quality ingredients for rich flavour.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast Delivery</h3>
+        <p>Hot and fresh pizza delivered quickly.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">💯</div>
+        <h3>Made With Love</h3>
+        <p>Great food and great service are our priority.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-grid">
+
+      <div>
+        <h2>Hungry Yet?</h2>
+
+        <p>
+          Place your order directly on WhatsApp and enjoy
+          delicious pizza at home.
+        </p>
+
+        <a class="whatsapp"
+           href="https://wa.me/918128177882?text=Hi%20PizzaHut%2C%20I%20would%20like%20to%20order%20pizza."
+           target="_blank">
+          💬 Order on WhatsApp
+        </a>
+      </div>
+
+      <div class="contact-box">
+        <div class="contact-item">
+          📍 <strong>Location:</strong><br>
+          Wadala, Mumbai, Maharashtra
+        </div>
+
+        <div class="contact-item">
+          📱 <strong>WhatsApp:</strong><br>
+          +91 8128177882
+        </div>
+
+        <div class="contact-item">
+          🕐 <strong>Opening Hours:</strong><br>
+          11:00 AM – 11:30 PM
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <strong>PizzaHut</strong>. All Rights Reserved.</p>
+    <p class="developer">Developed by Iftekhar | Mumbai</p>
+  </footer>
+
+  <!-- CART -->
+  <div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span>₹<span id="cartTotal">0</span></span>
+    </div>
+
+    <button class="checkout" onclick="checkoutWhatsApp()">
+      💬 Order on WhatsApp
+    </button>
+
+  </div>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="floating-whatsapp"
+     href="https://wa.me/918128177882?text=Hi%20PizzaHut%2C%20I%20would%20like%20to%20place%20an%20order."
+     target="_blank"
+     aria-label="WhatsApp">
+    ☎
+  </a>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price, image) {
+      const existing = cart.find(item => item.name === name);
+
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({
+          name: name,
+          price: price,
+          image: image,
+          qty: 1
+        });
+      }
+
+      updateCart();
+
+      alert(name + " added to cart!");
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cartItems");
+      const cartCount = document.getElementById("cartCount");
+      const cartTotal = document.getElementById("cartTotal");
+
+      cartItems.innerHTML = "";
+
+      let total = 0;
+      let count = 0;
+
+      cart.forEach((item, index) => {
+
+        total += item.price * item.qty;
+        count += item.qty;
+
+        cartItems.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+
+            <div class="cart-item-info">
+              <h4>${item.name}</h4>
+              <div>₹${item.price} × ${item.qty}</div>
+
+              <button class="remove-btn"
+                onclick="removeFromCart(${index})">
+                Remove
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      cartCount.innerText = count;
+      cartTotal.innerText = total;
+    }
+
+    function openCart() {
+      document.getElementById("cartPanel").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cartPanel").classList.remove("open");
+    }
+
+    function checkoutWhatsApp() {
+
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+
+      let message = "🍕 *New Pizza Order*%0A%0A";
+      let total = 0;
+
+      cart.forEach(item => {
+        message +=
+          "• " + item.name +
+          " x" + item.qty +
+          " - ₹" + (item.price * item.qty) +
+          "%0A";
+
+        total += item.price * item.qty;
+      });
+
+      message += "%0A💰 *Total: ₹" + total + "*";
+      message += "%0A%0APlease confirm my order.";
+
+      window.open(
+        "https://wa.me/918128177882?text=" + message,
+        "_blank"
+      );
+    }
+  </script>
+
+</body>
+</html>
